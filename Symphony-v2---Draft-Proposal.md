@@ -13,12 +13,12 @@ landingZonePath: /home/ben/proj/aztfmod/landingzones
 workspace: tfstate
 
 levels:
-  - level: 0
+  - level: level0
     launchpad: true
     stacks:
       - stack: lp
         configurationPath: ./local/configs/level0/launchpad
-  - level: 1
+  - level: level1
     stacks:
       - stack: web
         configurationPath: ./local/configs/level1/web
@@ -29,4 +29,3 @@ levels:
 Major changes:
 - Addition of version field
 - move landingZonePath to top level, not inside a stack
-- Change level identifiers to integers, rather than a strings with the redundant prefix "level", e.g. `level: level1` becomes `level: 1`
