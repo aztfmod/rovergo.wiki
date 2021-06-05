@@ -56,7 +56,7 @@ rover -lz $CAF_DIR/caf_modules/landingzones/caf_launchpad \
   -env ${caf_environment} \
   -a apply
 
-# *** New syntax (as of 4th June) ***
+# *** New syntax (ACTUAL as of 4th June) ***
 # Note - No need to specify caf_landingzone or caf_solution in source path
 # Note - With launchpad command level0 is assumed
 rover launchpad run \
@@ -77,7 +77,8 @@ rover landingzone run \
       --environment demo \
       --level level1 \
       --action apply
-# Some example CD commands
+
+# Some example CD commands (PROPOSED)
 
 rover cd --config=all/symphony.yml                              # deploy all
 rover cd apply --level level0 --config=launchpad/symphony.yml   # deploy level0, note launchpad mode determined by launchpad:true in symphony.yml
