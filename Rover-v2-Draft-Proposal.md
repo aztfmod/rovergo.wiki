@@ -62,19 +62,21 @@ rover -lz $CAF_DIR/caf_modules/landingzones/caf_launchpad \
 rover launchpad run \
       --source $CAF_DIR/landingzones \
       --config-path $CAF_DIR/configs/level0/launchpad \
-      --environment demo 
+      --environment demo \
+      --action apply
 
 rover launchpad run \
       --source $CAF_DIR/landingzones \
       --config-path $CAF_DIR/configs/level0/launchpad \
-      --environment demo 
+      --environment demo \
+      --action destroy
 
 rover landingzone run \
       --source $CAF_DIR/landingzones \
       --config-path $CAF_DIR/configs/level1/foundation \
-      --environment demo
-      --level level1
-
+      --environment demo \
+      --level level1 \
+      --action apply
 # Some example CD commands
 
 rover cd --config=all/symphony.yml                              # deploy all
