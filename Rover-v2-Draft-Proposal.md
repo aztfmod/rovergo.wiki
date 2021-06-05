@@ -37,7 +37,7 @@ Agree on global flags
 Notes:
 * Rovergo should support relative paths and work regardless of where the rover tool is installed. _(BenC: done, but ongoing)_
 * Rovergo should not be required to be in /tf/rover. _(BenC: Done)_
-* Support for Devcontainer and Code Space should be maintained. _(BenC: I don't expect this to change, but the dockfile and devcontainer will need)_
+* Support for Devcontainer and Code Space should be maintained. _(BenC: I don't expect this to change, but the dockerfile and devcontainer will need work, & simplifying)_
 * Rovergo should have a complete set of unit test and integration tests.
 * Installable binary with `go get` and `curl https://raw.githubusercontent.com/aztfmod/rovergo/install.sh | bash`
 * Binaries for Linux, Windows and MacOS _(BenC: Done using goreleaser)
