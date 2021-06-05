@@ -26,20 +26,22 @@ Proposed command structure is
 The split between `landingzone` and `launchpad` is a trade off. There will be many shared flags between these commands so on one hand it feels like making launchpad mode a flag e.g. `--launchpad` (as it currently is in rover) but that obscures critical functionally, and giving it space at the top level. Any shared flags and shared implementation (e.g. plan or apply operations) will need to be factored out
 
 Agree on global flags
-- `--level-level` Specify the desired log level.
-- `--cloud` Name of the specific Azure Cloud.
-- `--base-path` Starting path for symphony.
-- `--debug` Switch on extra debug info
+- `--log-level` Specify the desired log level.
+- `--cloud` Name of the specific Azure Cloud. _(BenC: should this be global? what if I'm just running an init or fmt?)_
+- `--base-path` Starting path for symphony. _(BenC: this should not be a global flag it only applies to CI and CD commands)_
+- `--debug` Switch on extra debug info. _(BenC: this has already been implemented)_
 - `--help`
-- `--version`
-- `--config` - Loads in rover.yaml config, it remains to be seen if it's needed, it has been supporting the spike/experiment efforts so far
+- `--version` _(BenC: this has already been implemented)_
+- `--config` _(BenC: Loads in rover.yaml config, it remains to be seen if a dedicated rover config file is required, it has been supporting the spike/experiment efforts so far)_
 
 Notes:
-* Rovergo should support relative paths and work regardless of where the rover tool is installed.
-* Rovergo should not be required to be in /tf/rover.
-* Support for Devcontainer and Code Space should be maintained.
+* Rovergo should support relative paths and work regardless of where the rover tool is installed. _(BenC: done, but ongoing)_
+* Rovergo should not be required to be in /tf/rover. _(BenC: Done)_
+* Support for Devcontainer and Code Space should be maintained. _(BenC: I don't expect this to change, but the dockfile and devcontainer will need)_
 * Rovergo should have a complete set of unit test and integration tests.
-* Rovergo CI pipeline and PR workflow.
+* Installable binary with `go get` and `curl https://raw.githubusercontent.com/aztfmod/rovergo/install.sh | bash`
+* Binaries for Linux, Windows and MacOS _(BenC: Done using goreleaser)
+* Rovergo CI pipeline and PR workflow.  _(BenC: Done)_
 
 Questions:
 * Should we support legacy rover commands or make this a clean break?
