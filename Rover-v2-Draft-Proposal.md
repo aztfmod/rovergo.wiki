@@ -47,7 +47,6 @@ Questions:
 See Task #9 for implementing these as stubs so we have a functional CLI with implementation we can plug in as we go along
 
 ```bash
-
 # old syntax
 rover -lz $CAF_DIR/caf_modules/landingzones/caf_launchpad \
   -launchpad \
@@ -57,39 +56,42 @@ rover -lz $CAF_DIR/caf_modules/landingzones/caf_launchpad \
   -env ${caf_environment} \
   -a apply
 
-# new syntax
+# *** New syntax (as of 4th June) ***
+# Note - No need to specify caf_landingzone or caf_solution in source path
+# Note - With launchpad command level0 is assumed
 rover launchpad run \
-      --config $CAF_DIR/configs/level0/launchpad \
-      --env demo 
+      --source $CAF_DIR/landingzones \
+      --config-path $CAF_DIR/configs/level0/launchpad \
+      --environment demo 
 
 rover launchpad run \
-      --path $CAF_DIR/caf_modules/landingzones/caf_launchpad
-      --config $CAF_DIR/configs/level0/launchpad \
-      --env demo 
+      --source $CAF_DIR/landingzones \
+      --config-path $CAF_DIR/configs/level0/launchpad \
+      --environment demo 
 
 rover landingzone run \
-      --config $CAF_DIR/configs/level1/foundation \
-      --env demo 
+      --source $CAF_DIR/landingzones \
+      --config-path $CAF_DIR/configs/level1/foundation \
+      --environment demo
+      --level level1
 
+# Some example CD commands
 
-
-
-
-rover cd  --config=all/symphony.yml                             # deploy all
-rover cd apply --level level0 --config=launchpad/symphony.yml   # deploy level0
+rover cd --config=all/symphony.yml                              # deploy all
+rover cd apply --level level0 --config=launchpad/symphony.yml   # deploy level0, note launchpad mode determined by launchpad:true in symphony.yml
 rover cd apply --level level1 --config=platform/symphony.yml    # deploy level1
 rover cd apply --level level2 --config=platform/symphony.yml    # deploy level1
 rover cd apply --level level3 --config=solution/symphony.yml    # deploy level1
 rover cd apply --level level4 --config=solution/symphony.yml    # deploy level1
 
-rover cd  --config=all/symphony.yml                               # destroy all
+rover cd --config=all/symphony.yml                                # destroy all
 rover cd destroy --level level0 --config=launchpad/symphony.yml   # destroy level0
 rover cd destroy --level level1 --config=platform/symphony.yml    # destroy level1
 rover cd destroy --level level2 --config=platform/symphony.yml    # destroy level1
 rover cd destroy --level level3 --config=solution/symphony.yml    # destroy level1
 rover cd destroy --level level4 --config=solution/symphony.yml    # destroy level1
 
-rover cd  --config=all/symphony.yml                            # test all
+rover cd --config=all/symphony.yml                             # test all
 rover cd test --level level0 --config=launchpad/symphony.yml   # test level0
 rover cd test --level level1 --config=platform/symphony.yml    # test level1
 rover cd test --level level2 --config=platform/symphony.yml    # test level1
