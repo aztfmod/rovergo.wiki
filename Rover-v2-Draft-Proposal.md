@@ -2,14 +2,14 @@ Design and agree the top two (maybe deeper) levels of commands in the new CLI, e
 
 Proposed command structure is
 - `landingzone`
-  - `fetch` - replaces current --clone operation
   - `run` - plan, apply and test
   - `apply` - plan, apply
   - `test` - initiates a terratest execution
   - `destroy` - destroy
   - `validate` - validate
   - `format` - format
-  - `list` - replaces current --landingzone operation which only support listing
+  - `list` - replaces current --landingzone operation to list deployed zones
+  - `fetch` - replaces current --clone operation
 - `launchpad` - It is felt that this is such a special case it should be it's own command
   - `run` - plan, apply and test
   - `apply` - plan, apply
