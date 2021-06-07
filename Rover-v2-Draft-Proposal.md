@@ -4,7 +4,7 @@ Proposed command structure is
 - `landingzone`
   - `run` - plan, apply and test
   - `apply` - plan, apply
-  - `plan` - plan only
+  - `plan` - plan only _(BenC: I suggest we add this)_
   - `test` - initiates a terratest execution
   - `destroy` - destroy
   - `validate` - validate
@@ -15,7 +15,7 @@ Proposed command structure is
 - `launchpad` - It is felt that this is such a special case it should be it's own command
   - `run` - plan, apply and test
   - `apply` - plan, apply
-  - `plan` - plan only
+  - `plan` - plan only _(BenC: I suggest we add this)_
   - `test` - initiates a terratest execution
   - `destroy` - destroy, with special handling for destroying a launchpad
   - `validate` - validate
@@ -30,7 +30,7 @@ Proposed command structure is
 - `cd`
   - `run` - plan, apply and test
   - `apply` - plan, apply
-  - `plan` - plan only
+  - `plan` - plan only _(BenC: I suggest we add this)_
   - `test` - initiates a terratest execution
   - `destroy` - destroy, with special handling for destroying a launchpad  
   Flags:
