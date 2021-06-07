@@ -3,14 +3,20 @@ Design and agree the top two (maybe deeper) levels of commands in the new CLI, e
 Proposed command structure is
 - `landingzone`
   - `fetch` - replaces current --clone operation
-  - `run` - Takes an 
-    - `--action` e.g. "plan", "apply", "destroy", "validate", "init" etc.
-    - `--level` specify desired level to deploy to
+  - `run` - plan, apply and test
+  - `apply` - plan, apply
+  - `test` - initiates a terratest execution
+  - `destroy` - destroy
+  - `validate` - validate
+  - `format` - format
   - `list` - replaces current --landingzone operation which only support listing
-  - `test` - Initiates a terratest execution of the landing zone
 - `launchpad` - It is felt that this is such a special case it should be it's own command
-  - `run` - Same as `landingzone run` but in special launchpad mode
-  - `test` - initiates a terratest execution of the launchpad.
+  - `run` - plan, apply and test
+  - `apply` - plan, apply
+  - `test` - initiates a terratest execution
+  - `destroy` - destroy, with special handling for destroying a launchpad
+  - `validate` - validate
+  - `format` - format
 - `walkthrough` - Initiate a rover walkthrough to set up an initial project scaffold.
 - `workspace` - Wrapper to call terraform workspace commands, is this really required?
 - `terraform` - Drop down and run an arbitrary terraform command but under the rover context e.g. logged in user creds etc
@@ -82,6 +88,23 @@ rover landingzone run \
 
 # Some example CD commands (PROPOSED)
 
+CD actions / modes:
+  - run : plan, apply and test (default)
+  - apply: plan, apply
+  - test: perform test
+  - destroy: remove
+
+## Symphony yaml defaults to current folder.
+
+rover cd                          # deploy all
+rover cd apply --level level0     # deploy level0
+rover cd apply --level level1     # deploy level1
+rover cd apply --level level2     # deploy level1
+rover cd apply --level level3     # deploy level1
+rover cd apply --level level4     # deploy level1
+
+## Optional: pass in symphony yaml path.
+
 rover cd --config=all/symphony.yml                              # deploy all
 rover cd apply --level level0 --config=launchpad/symphony.yml   # deploy level0, note launchpad mode determined by launchpad:true in symphony.yml
 rover cd apply --level level1 --config=platform/symphony.yml    # deploy level1
@@ -101,5 +124,7 @@ rover cd test --level level0 --config=launchpad/symphony.yml   # test level0
 rover cd test --level level1 --config=platform/symphony.yml    # test level1
 rover cd test --level level2 --config=platform/symphony.yml    # test level1
 rover cd test --level level3 --config=solution/symphony.yml    # test level1
-rover cd test --level level4 --config=solution/symphony.yml    # test level1
+rover cd test --level level4 --config=solution/symphony.yml    # test level1#
+
+
 ```
