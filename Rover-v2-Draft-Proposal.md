@@ -1,25 +1,26 @@
 Design and agree the top two (maybe deeper) levels of commands in the new CLI, e.g. `rover landingzone list`
 
-Proposed command structure is
+## Proposed command structure is
 - `landingzone`
-  - `run` - plan, apply and test
-  - `apply` - plan, apply
-  - `plan` - plan only _(BenC: I suggest we add this)_
-  - `test` - initiates a terratest execution
+  - `init` - init
+  - `apply` - plan AND apply
+  - `plan` - plan only
   - `destroy` - destroy
+  - `fmt` - format
   - `validate` - validate
-  - `format` - format
+  - ~~`test` - initiates a terratest execution~~ _(BenC: Removed for now)_
+  - ~~`run` - plan, apply and test~~ _(BenC: Removed for now)_
   - `list` - replaces current --landingzone operation to list deployed zones
   - `fetch` - replaces current --clone operation
-
 - `launchpad` - It is felt that this is such a special case it should be it's own command
-  - `run` - plan, apply and test
-  - `apply` - plan, apply
-  - `plan` - plan only _(BenC: I suggest we add this)_
-  - `test` - initiates a terratest execution
-  - `destroy` - destroy, with special handling for destroying a launchpad
+  - `init` - init
+  - `apply` - plan AND apply
+  - `plan` - plan only
+  - `destroy` - destroy with special handling for destroying a launchpad
+  - `fmt` - format
   - `validate` - validate
-  - `format` - format
+  - ~~`test` - initiates a terratest execution~~ _(BenC: Removed for now)_
+  - ~~`run` - plan, apply and test~~ _(BenC: Removed for now)_
 - `walkthrough` - Initiate a rover walkthrough to set up an initial project scaffold.
 - `workspace` - Wrapper to call terraform workspace commands, is this really required?
 - `terraform` - Drop down and run an arbitrary terraform command but under the rover context e.g. logged in user creds etc
@@ -28,18 +29,29 @@ Proposed command structure is
 - `ci`
   - `{tool}` - name of the specific ci task/tool to run from ci_task definitions, dynamically discovered
 - `cd`
-  - `run` - plan, apply and test
-  - `apply` - plan, apply
-  - `plan` - plan only _(BenC: I suggest we add this)_
-  - `test` - initiates a terratest execution
+  - `init` - init
+  - `apply` - plan AND apply
+  - `plan` - plan only
   - `destroy` - destroy, with special handling for destroying a launchpad  
-  Flags:
-    - `--level` specify desired level to deploy to
-    - `--symphony-config` Symphony YAML config file
+  - ~~`test` - initiates a terratest execution~~ _(BenC: Removed for now)_
+  - ~~`run` - plan, apply and test~~ _(BenC: Removed for now)_
 
-The split between `landingzone` and `launchpad` is a trade off. There will be many shared flags between these commands so on one hand it feels like making launchpad mode a flag e.g. `--launchpad` (as it currently is in rover) but that obscures critical functionally, and giving it space at the top level. Any shared flags and shared implementation (e.g. plan or apply operations) will need to be factored out
+### Notes on flags
 
-Agree on global flags
+All `ci` and `cd` sub-commands take these flags
+  - `--level` specify desired level to deploy to
+  - `--symphony-config` Symphony YAML config file
+All `landingzone` and `launchpad` sub-commands take these flags
+  - `--config-path` Configuration vars directory (required)
+  - `--environment` ame of CAF environment (default "sandpit")
+  - `--level` Level (default "level1") **NOTE.** `launchpad` command omits this flag and fixes the level to "level0"
+  - `--source` Path to source of landingzone (required)
+  - `--state-sub` Azure subscription ID where state is held
+  - `--statename` Name for state and plan files, (default landingzone source dir name)
+  - `--target-sub` Azure subscription ID to operate on
+  - `--workspace` Name of workspace (default "tfstate")
+
+### Agree on global flags
 - `--log-level` Specify the desired log level.
 - `--cloud` Name of the specific Azure Cloud. _(BenC: should this be global? what if I'm just running an init or fmt?)_
 - `--base-path` Starting path for symphony. _(BenC: this should not be a global flag it only applies to CI and CD commands)_
@@ -48,7 +60,7 @@ Agree on global flags
 - `--version` _(BenC: this has already been implemented)_
 - `--config` _(BenC: Loads in rover.yaml config, it remains to be seen if a dedicated rover config file is required, it has been supporting the spike/experiment efforts so far)_
 
-Notes:
+## Notes & Design Goals
 * Rovergo should support relative paths and work regardless of where the rover tool is installed. _(BenC: done, but ongoing)_
 * Rovergo should not be required to be in /tf/rover. _(BenC: Done)_
 * Support for Devcontainer and Code Space should be maintained. _(BenC: I don't expect this to change, but the dockerfile and devcontainer will need work, & simplifying)_
@@ -60,7 +72,7 @@ Notes:
 Questions:
 * Should we support legacy rover commands or make this a clean break?
 
-See Task #9 for implementing these as stubs so we have a functional CLI with implementation we can plug in as we go along
+## Further Notes
 
 ```bash
 # old syntax
