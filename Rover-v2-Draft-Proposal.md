@@ -38,10 +38,11 @@ Design and agree the top two (maybe deeper) levels of commands in the new CLI, e
 
 ### Notes on flags
 
-All `ci` and `cd` sub-commands take these flags
+#### All `ci` and `cd` sub-commands take these flags
   - `--level` specify desired level to deploy to
-  - `--symphony-config` Symphony YAML config file
-All `landingzone` and `launchpad` sub-commands take these flags
+  - `--symphony-config` Symphony YAML config file  
+
+#### All `landingzone` and `launchpad` sub-commands take these flags
   - `--config-path` Configuration vars directory (required)
   - `--environment` ame of CAF environment (default "sandpit")
   - `--level` Level (default "level1") **NOTE.** `launchpad` command omits this flag and fixes the level to "level0"
@@ -51,7 +52,7 @@ All `landingzone` and `launchpad` sub-commands take these flags
   - `--target-sub` Azure subscription ID to operate on
   - `--workspace` Name of workspace (default "tfstate")
 
-### Agree on global flags
+#### Global flags
 - `--log-level` Specify the desired log level.
 - `--cloud` Name of the specific Azure Cloud. _(BenC: should this be global? what if I'm just running an init or fmt?)_
 - `--base-path` Starting path for symphony. _(BenC: this should not be a global flag it only applies to CI and CD commands)_
