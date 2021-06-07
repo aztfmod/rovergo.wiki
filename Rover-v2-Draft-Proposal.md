@@ -10,6 +10,7 @@ Proposed command structure is
   - `format` - format
   - `list` - replaces current --landingzone operation to list deployed zones
   - `fetch` - replaces current --clone operation
+
 - `launchpad` - It is felt that this is such a special case it should be it's own command
   - `run` - plan, apply and test
   - `apply` - plan, apply
@@ -25,7 +26,11 @@ Proposed command structure is
 - `ci`
   - `{tool}` - name of the specific ci task/tool to run from ci_task definitions, dynamically discovered
 - `cd`
-    - `--action` e.g. "plan", "apply", "destroy", "validate", "init" etc.
+  - `run` - plan, apply and test
+  - `apply` - plan, apply
+  - `test` - initiates a terratest execution
+  - `destroy` - destroy, with special handling for destroying a launchpad
+  Flags:
     - `--level` specify desired level to deploy to
     - `--symphony-config` Symphony YAML config file
 
