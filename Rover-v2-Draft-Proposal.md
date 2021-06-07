@@ -29,7 +29,7 @@ Proposed command structure is
   - `run` - plan, apply and test
   - `apply` - plan, apply
   - `test` - initiates a terratest execution
-  - `destroy` - destroy, with special handling for destroying a launchpad
+  - `destroy` - destroy, with special handling for destroying a launchpad  
   Flags:
     - `--level` specify desired level to deploy to
     - `--symphony-config` Symphony YAML config file
