@@ -1,5 +1,14 @@
 Current working draft, this up for discussion and not fixed. This will be amended pending further input
 
+As of 9th June this has stabilised, the changes are as follows:
+
+- Addition of version field
+- Paths are relative to where rover is being executed NOT the location of the config file
+- `tfState` key should no longer end with .tfstate. Note .tfstate is appended internally by Rover v2
+- `tfState` key is optional, when not supplied the name of the stack is used
+- Toplevel `workspace` key
+- Suggestion: Use YAML aliases to prevent repetition
+
 ```yaml
 symphonyVersion: 2
 
@@ -33,6 +42,3 @@ levels:
         # tfState key is optional in v2, and the stack name is used instead 
 ```
 
-Major changes:
-- Addition of version field
-- move landingZonePath to top level, not inside a stack
