@@ -12,6 +12,8 @@ As of 9th June this has stabilised, the changes are as follows:
 
 Suggestion: Use YAML aliases to prevent repetition e.g. with the landingzone path
 
+Below is a sample YAML config, it's provided as an example only. For a working config to use as a reference please see the samples/ref-app direectory
+
 ```yaml
 symphonyVersion: 2
 
