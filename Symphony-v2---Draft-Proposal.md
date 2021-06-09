@@ -2,12 +2,12 @@ Current working draft, this up for discussion and not fixed. This will be amende
 
 As of 9th June this has stabilised, the changes are as follows:
 
-- Addition of version field
+- Added toplevel `symphonyVersion` field which is checked for by Rover v2
 - Paths are relative to where rover is being executed **NOT** the location of the config file
-- landingZonePath **must not** end with caf_solution or caf_launchpad
-- `tfState` key **must not** end with .tfstate. Note .tfstate is appended internally by Rover v2
+- landingZonePath **must not** end with "caf_solution" or "caf_launchpad". This is appended internally by Rover v2
+- `tfState` key **must not** end with ".tfstate". This is appended internally by Rover v2
 - `tfState` key is optional, when not supplied the name of the stack is used
-- Toplevel `workspace` key
+- Added toplevel `workspace` key
 - `type` field is ignored
 
 Suggestion: Use YAML aliases to prevent repetition e.g. with the landingzone path
