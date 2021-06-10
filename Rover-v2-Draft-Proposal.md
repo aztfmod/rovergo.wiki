@@ -8,7 +8,6 @@ Design and agree the top two (maybe deeper) levels of commands in the new CLI, e
 - MAJOR PROBLEM 1. If a user runs `rover apply --config-file foo.yaml --env myenv` there's a conflict between the YAML and the CLI flags
 - MAJOR PROBLEM 2. The help text for many of the flag is going to have to warn the user against this, and become super messy
 
-Plus we end up with a help that reads something like "--env this flag is not used when --config-file is supplied" for lot of the flags, that's hella ugly
 ```
 # Example with "standalone mode" for persona-a
 rover apply --config-dir app/myconfg --source app/landingzones --level level3 --env foo --state-name blah
