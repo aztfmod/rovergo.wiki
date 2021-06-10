@@ -5,6 +5,10 @@ Design and agree the top two (maybe deeper) levels of commands in the new CLI, e
 - Use of symphony or not, is simply determined by the flags, e.g. `--config-dir` (standalone mode) vs `--config-file` (symphony ci/cd mode)
 - --launchpad mode goes back to being a flag
 - ci_tasks is only used for external commands, tflint, terratest etc
+- MAJOR PROBLEM 1. If a user runs `rover apply --config-file foo.yaml --env myenv` there's a conflict between the YAML and the CLI flags
+- MAJOR PROBLEM 2. The help text for many of the flag is going to have to warn the user against this, and become super messy
+
+Plus we end up with a help that reads something like "--env this flag is not used when --config-file is supplied" for lot of the flags, that's hella ugly
 ```
 rover apply --config-dir app/myconfg --source app/landingzones --level level3 --env foo --state-name blah
 rover apply --config-file symphony.yaml --level3
