@@ -1,4 +1,4 @@
-Design and agree the top two (maybe deeper) levels of commands in the new CLI, e.g. `rover landingzone list`
+Design and agree command structure for Rover v2
 
 ## June 10th - PROPOSAL ONLY
 - Remove all top level commands (`ci`, `cd`, `landingzone`, `launchpad`) and promote the verb/action to the top level
