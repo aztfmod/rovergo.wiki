@@ -3,7 +3,7 @@ Design and agree the top two (maybe deeper) levels of commands in the new CLI, e
 ## June 10th - PROPOSAL ONLY
 - Remove all top level commands (`ci`, `cd`, `landingzone`, `launchpad`) and promote the verb/action to the top level
 - Use of symphony or not, is simply determined by the flags, e.g. `--config-dir` (standalone mode) vs `--config-file` (symphony ci/cd mode)
-- --launchpad mode goes back to being a flag
+- Launchpad mode goes back to being a flag, e.g. `--launchpad` and the enforced "level0" requirement is removed
 - `ci_tasks` directory is renamed `externals` and used for defining external commands, tflint, terratest etc.
   - External commands integrate themselves into the rover CLI, e.g. I define a task `foo` it is runnable with `rover foo`
   - External commands are still executed in the "rover context" e.g. using launchpad for state, and CAF env vars are set etc.
