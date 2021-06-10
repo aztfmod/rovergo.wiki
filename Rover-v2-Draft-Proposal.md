@@ -1,8 +1,8 @@
 Design and agree the top two (maybe deeper) levels of commands in the new CLI, e.g. `rover landingzone list`
 
 ## June 10th - PROPOSAL ONLY
-- Remove all top level commands and promote the verb/action to the top level
-- Use of symphony or not, is simply determined by the flags `--config-dir` vs `--config-file` 
+- Remove all top level commands (`ci`, `cd`, `landingzone`, `launchpad`) and promote the verb/action to the top level
+- Use of symphony or not, is simply determined by the flags, e.g. `--config-dir` (standalone mode) vs `--config-file` (symphony ci/cd mode)
 - --launchpad mode goes back to being a flag
 - ci_tasks is only used for external commands, tflint, terratest etc
 ```
