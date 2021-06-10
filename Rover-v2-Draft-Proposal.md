@@ -19,6 +19,8 @@ rover fmt --config-file symphony.yaml --level1
 rover validate --config-file symphony.yaml --level1
 ```
 
+---
+
 ## Proposed command structure is
 - `landingzone`
   - `init` - init
