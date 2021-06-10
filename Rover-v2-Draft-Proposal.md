@@ -4,9 +4,11 @@ Design and agree the top two (maybe deeper) levels of commands in the new CLI, e
 - Remove all top level commands (`ci`, `cd`, `landingzone`, `launchpad`) and promote the verb/action to the top level
 - Use of symphony or not, is simply determined by the flags, e.g. `--config-dir` (standalone mode) vs `--config-file` (symphony ci/cd mode)
 - --launchpad mode goes back to being a flag
-- ci_tasks is only used for external commands, tflint, terratest etc
-- MAJOR PROBLEM 1. If a user runs `rover apply --config-file foo.yaml --env myenv` there's a conflict between the YAML and the CLI flags
-- MAJOR PROBLEM 2. The help text for many of the flag is going to have to warn the user against this, and become super messy
+- ci_tasks directory is renamed `externals` and used for defining external commands, tflint, terratest etc.
+  - Externals commands integrate themselves into the rover CLI, e.g. I define a task `foo` it is runnable with `rover foo`
+  - Externals commands are still executed in the "rover context" e.g. using launchpad for state, and CAF env vars are set etc.
+  - Externals commands are either run after `terraform init` is run or before
+- **PROBLEM**. If a user runs `rover apply --config-file foo.yaml --env myenv` there's a conflict between the YAML and the CLI flags. The proposed solution is CLI params take priority and a warning is shown
 
 ```
 # Example with "standalone mode" for persona-a
