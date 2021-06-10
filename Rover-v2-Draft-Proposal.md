@@ -14,6 +14,7 @@ rover destroy --config-file symphony.yaml --level0
 
 # All terraform actions are supported, no need for CI special case
 rover init --config-file symphony.yaml --level1
+rover plan --config-file symphony.yaml --level1
 rover fmt --config-file symphony.yaml --level1
 rover validate --config-file symphony.yaml --level1
 ```
