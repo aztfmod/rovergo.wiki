@@ -1,5 +1,23 @@
 Design and agree the top two (maybe deeper) levels of commands in the new CLI, e.g. `rover landingzone list`
 
+## June 10th - PROPOSAL ONLY
+- Remove all top level commands and promote the verb/action to the top level
+- Use of symphony or not, is simply determined by the flags `--config-dir` vs `--config-file` 
+- --launchpad mode goes back to being a flag
+- ci_tasks is only used for external commands, tflint, terratest etc
+```
+rover apply --config-dir app/myconfg --source app/landingzones --level level3 --env foo --state-name blah
+rover apply --config-file symphony.yaml --level3
+
+rover destroy --launchpad --config-dir app/myconfg --source app/landingzones --level level0 --env foo --state-name mylaunchpad 
+rover destroy --config-file symphony.yaml --level0
+
+# All terraform actions are supported, no need for CI special case
+rover init --config-file symphony.yaml --level1
+rover fmt --config-file symphony.yaml --level1
+rover validate --config-file symphony.yaml --level1
+```
+
 ## Proposed command structure is
 - `landingzone`
   - `init` - init
