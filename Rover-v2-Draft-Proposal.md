@@ -10,9 +10,12 @@ Design and agree the top two (maybe deeper) levels of commands in the new CLI, e
 
 Plus we end up with a help that reads something like "--env this flag is not used when --config-file is supplied" for lot of the flags, that's hella ugly
 ```
+# Example with "standalone mode" for persona-a
 rover apply --config-dir app/myconfg --source app/landingzones --level level3 --env foo --state-name blah
+# Example with "Symphony mode" for persona-b
 rover apply --config-file symphony.yaml --level3
 
+# More examples but for a launchpad
 rover destroy --launchpad --config-dir app/myconfg --source app/landingzones --level level0 --env foo --state-name mylaunchpad 
 rover destroy --config-file symphony.yaml --level0
 
