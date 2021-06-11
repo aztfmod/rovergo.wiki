@@ -6,9 +6,8 @@ Design and agree command structure for Rover v2
 - Launchpad mode goes back to being a flag, e.g. `--launchpad` and the enforced "level0" requirement is removed
 - `ci_tasks` directory is renamed `custom_commands` and used for ONLY defining & running external commands, tflint, terratest etc.
   - Custom commands integrate themselves into the rover CLI as actions, e.g. I define a task `foo` it is runnable with `rover foo`
-  - Custom commands are still executed in the "rover context" e.g. using launchpad for state, and CAF env vars are set etc.
-  - Proposed custom command definition below, and a variable substitution syntax to pass params such as source directory or config path to the exe
-  - External commands are either run after `terraform init` is run or before - TO BE DETERMINED
+  - Proposed custom command definition below, with a variable substitution syntax to pass params such as source directory or config path to the arguments of the exe being run.
+  - External commands are either run after `terraform init` is run or before - STILL TO BE DETERMINED
 - **PROBLEM**. If a user runs `rover apply --config-file foo.yaml --env myenv` there's a conflict between the YAML and the CLI flags. The proposed solution is CLI params take priority and a warning is shown
 
 ```
@@ -27,7 +26,9 @@ rover plan --config-file symphony.yaml --level1
 rover fmt --config-file symphony.yaml --level1
 rover validate --config-file symphony.yaml --level1
 ```
-custom_commands/tflint.yaml
+
+Example of customcommands  
+e.g. custom_commands/tflint.yaml
 ```yaml
 name: linter
 executableName: "tflint"
@@ -35,7 +36,7 @@ arguments: ["--config", "$HOME/somepath/mylinter.conf", "%%SOURCE_DIR%%"]
 ```
 ---
 
-## Proposed command structure is
+## OLD! Proposed command structure is
 - `landingzone`
   - `init` - init
   - `apply` - plan AND apply
