@@ -32,8 +32,9 @@ e.g. custom_commands/tflint.yaml
 ```yaml
 name: linter
 executableName: "tflint"
-arguments: ["--config", "$HOME/somepath/mylinter.conf", "%%SOURCE_DIR%%"]
+arguments: ["--config", "/somepath/mylinter.conf", "%%SOURCE_DIR%%"]
 ```
+if run with `rover linter --config-dir blah --source /blah/mylandingzones` it would call `tflint --config /somepath/mylinter.conf /blah/mylandingzones/caf_solution`
 ---
 
 ## OLD! Proposed command structure is
