@@ -1,14 +1,12 @@
 Design and agree command structure for Rover v2
 
-## June 10th - PROPOSAL ONLY
+## Currently Implemented Version
 - Remove all top level commands (`ci`, `cd`, `landingzone`, `launchpad`) and promote the verb/action to the top level
 - Use of symphony or not, is simply determined by the flags, e.g. `--config-dir` (standalone mode) vs `--config-file` (symphony ci/cd mode)
 - Launchpad mode goes back to being a flag, e.g. `--launchpad` and the enforced "level0" requirement is removed
 - `ci_tasks` directory is renamed `custom_commands` and used for ONLY defining & running external commands, tflint, terratest etc.
   - Custom commands integrate themselves into the rover CLI as actions, e.g. I define a task `foo` it is runnable with `rover foo`
   - Proposed custom command definition below, with a variable substitution syntax to pass params such as source directory or config path to the arguments of the exe being run.
-  - External commands are either run after `terraform init` is run or before - STILL TO BE DETERMINED
-- **PROBLEM**. If a user runs `rover apply --config-file foo.yaml --env myenv` there's a conflict between the YAML and the CLI flags. The proposed solution is CLI params take priority and a warning is shown
 
 ```
 # Example with "standalone mode" for persona-a
@@ -39,7 +37,8 @@ if run with `rover linter --config-dir blah --source /blah/mylandingzones` it wo
 
 ---
 
-## OLD! Proposed command structure is
+## 💩 Everything below here is out of date and left for reference only 💩
+## Proposed command structure is 
 - `landingzone`
   - `init` - init
   - `apply` - plan AND apply
