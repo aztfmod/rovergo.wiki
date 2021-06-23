@@ -6,20 +6,20 @@ Apply - plan/apply.
 Avoid duplication of init with plan/apply.
 
 Validate (ci)
-	• Terraform validate (init)
-	• Terraform fmt
-	• Chekov
-	• Tfsec
-	• Detect-secrets
-	• Tflint
-	• Caflint
+- Terraform validate (init)
+- Terraform fmt
+- Chekov
+- Tfsec
+- Detect-secrets
+- Tflint
+- Caflint
 
 rover validate …
 
 Deploy (cd)
-	• Plan
-	• Apply 
-	• Test
+- Plan
+- Apply 
+- Test
 
 Examples:
 
