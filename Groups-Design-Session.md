@@ -62,7 +62,7 @@ Action Items:
 	• Refactor custom actions to be a single yaml file instead of multiple.
 Rover plan should not auto-init, it will be expected that users of rover call rover init prior to either of those. With the exception of terraform destroy for removal of launchpad.
 
-
+```yaml
 groups.yaml
 
 groups:
@@ -83,3 +83,4 @@ groups:
 ----
 rover validate
 rover deploy
+```
