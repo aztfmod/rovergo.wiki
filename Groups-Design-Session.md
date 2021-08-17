@@ -61,3 +61,25 @@ Action Items:
 	• Support running init with no backend (for ci tools that need init)
 	• Refactor custom actions to be a single yaml file instead of multiple.
 Rover plan should not auto-init, it will be expected that users of rover call rover init prior to either of those. With the exception of terraform destroy for removal of launchpad.
+
+
+groups.yaml
+
+groups:
+
+  deploy:
+    - plan
+    - apply
+    - test
+
+  validate:
+    - plan
+    - apply
+    - security
+    - unit
+    -int
+
+
+----
+rover validate
+rover deploy
